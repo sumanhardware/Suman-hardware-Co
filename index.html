@@ -26,23 +26,86 @@ ul{list-style:none;padding:0}
 li a{display:block;padding:14px 12px;border-bottom:1px solid var(--line);border-left:10px solid var(--c);color:var(--text);text-decoration:none}
 #msg{color:#8a4b00;font-weight:600}
 [hidden]{display:none!important}
+header{padding:24px 16px}
+main{padding:14px}
+body{background:#f3f5fa}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 4px;text-align:center;text-decoration:none;color:var(--blue);font-weight:600;font-size:.9rem}
+.quick b{display:block;font-size:1.6rem}
+h2{font-size:1.15rem;color:var(--blue);margin:22px 0 4px}
+#cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#cats li a{height:100%;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px 10px;font-weight:600}
+#cats i{display:block;font-style:normal;font-size:2rem;margin-bottom:6px}
+.wa{margin-top:14px;border-radius:12px}
+#welcome{position:fixed;inset:0;z-index:5;overflow:auto;background:#1d232b;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 20px}
+#welcome .mid{margin:auto 0;padding:20px 0}
+#welcome svg{width:96px;height:96px;background:#e8b923;border-radius:50%;padding:24px;box-shadow:0 0 30px #e8b92366}
+#welcome h2{color:#fff;font-size:1.7rem;margin:20px 0 6px}
+#welcome .tag{color:#ffb3bd;margin:0 0 6px}
+#welcome .foot{width:100%;max-width:420px}
+.lang{display:flex;background:#333b45;border-radius:30px;padding:4px}
+.lang button{margin:0;padding:8px;background:none;border-radius:30px}
+.lang button[aria-pressed=true]{background:#1d232b;color:#ffb3bd}
+#welcome .foot>button{border-radius:30px;padding:14px}
+#go{background:#fdeef0;color:#1d232b}
+#phoneIn{background:none;border:1px solid #9aa3ad}
+#adm{background:none;font-weight:400;text-decoration:underline}
+#welcome small{display:block;margin-top:12px;color:#c3c9d1}
+body{background:#15181d;color:#fff;color-scheme:dark;padding-bottom:80px}
+input{background:#262b33;color:#fff;border-color:#3a414c;border-radius:30px}
+h2{color:#fff}
+.quick a,#cats li{background:#22272f;border:1px solid #333a45;color:#fff;border-radius:16px}
+nav{position:fixed;bottom:8px;left:8px;right:8px;background:#2b313a;border:0;border-radius:30px;padding:4px;z-index:3}
+nav button{background:none;color:#cfd5dd;border:0;border-radius:26px;font-size:.8rem;padding:10px 2px}
+nav button[aria-current]{background:#15181d;color:#ffb3bd}
+#cats li{padding:12px;text-align:center}
+#cats i{display:block;font-style:normal;font-size:2.6rem;background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
+#cats small{display:block;color:#ffb3bd}
+.row{display:flex;gap:10px;align-items:center;background:#22272f;border-radius:16px;padding:12px;margin-bottom:10px}
+.row span{flex:1}
+.row button{width:36px;height:36px;margin:0;padding:0;border-radius:50%;background:#3a414c}
+#order{background:#fdeef0;color:#15181d;border-radius:30px}
 </style>
 </head>
 <body>
+<div id="welcome">
+<div class="mid">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13v6H4zM17 6h3v6h-8v3M10 15h4v7h-4z"/></svg>
+<h2 data-k="0"></h2><p class="tag" data-k="1"></p><p data-k="2"></p>
+</div>
+<div class="foot">
+<div class="lang"><button data-l="en">English</button><button data-l="kn">ಕನ್ನಡ</button><button data-l="hi">हिन्दी</button></div>
+<button id="go" data-k="3"></button>
+<button id="phoneIn" data-k="4"></button>
+<button id="adm" data-k="5"></button>
+<small>📍 No 15, Anjaneya Swamy Temple Road, Garvebhavipalya, Bengaluru 560068</small>
+</div>
+</div>
 <header>
 <h1>Suman Hardware and Co</h1>
 <p>No 15, Anjaneya Swamy Temple Road, Garvebhavipalya, Bengaluru 560068</p>
 </header>
 <nav>
-<button data-tab="home" aria-current="page">Shop</button>
+<button data-tab="home" aria-current="page">Catalogue</button>
+<button data-tab="cart">Cart (<b id="count">0</b>)</button>
 <button data-tab="cust">Customer login</button>
 <button data-tab="admin">Admin login</button>
 </nav>
 <main>
 <section id="home">
-<a class="wa" href="https://wa.me/918296766327?text=Hello%2C%20I%20want%20to%20order">Order on WhatsApp</a>
-<p>Tap a category to ask about it on WhatsApp.</p>
+<div class="quick">
+<a href="https://wa.me/918296766327?text=Hello%2C%20I%20want%20to%20order"><b>💬</b>WhatsApp</a>
+<a href="tel:+918296766327"><b>📞</b>Call shop</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Suman+Hardware%2C+Anjaneya+Swamy+Temple+Road%2C+Garvebhavipalya%2C+Bengaluru+560068"><b>📍</b>Directions</a>
+</div>
+<h2>Shop by category</h2>
+<input id="find" type="search" placeholder="Search categories" aria-label="Search categories">
 <ul id="cats"></ul>
+</section>
+<section id="cart" hidden>
+<h2>Your cart</h2>
+<div id="items"></div>
+<button id="order">Send order on WhatsApp</button>
 </section>
 <section id="cust" hidden>
 <div id="cOut">
@@ -68,16 +131,42 @@ li a{display:block;padding:14px 12px;border-bottom:1px solid var(--line);border-
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const icons=['🏠','🏢','🪣','🧱','🖌️','🎨','🔧','🚿','🔨'];
 const colors=['#d94f4f','#e98a2e','#d9a520','#7a9e2f','#2e8b74','#2b7bbb','#3d55a8','#7b4ea3','#a8497a','#5f6b7a'];
-['Interior Paints','Exterior Paints','Primers','Putty','Paint Brushes','Rollers','Plumbing Materials','Bathroom Fittings','Electrical Items','General Hardware'].forEach((n,i)=>{
-  $('cats').insertAdjacentHTML('beforeend',`<li><a style="--c:${colors[i]}" href="https://wa.me/918296766327?text=${encodeURIComponent('Hello, I want to ask about '+n)}">${n}</a></li>`);
+['Interior Paints','Exterior Paints','Primers','Putty','Paint Brushes','Rollers','Plumbing Materials','Bathroom Fittings','General Hardware'].forEach((n,i)=>{
+  $('cats').insertAdjacentHTML('beforeend',`<li><i>${icons[i]}</i>${n}<small>Price on request</small><button data-add="${n}">Add</button></li>`);
 });
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.removeAttribute('aria-current'));
   b.setAttribute('aria-current','page');
-  ['home','cust','admin'].forEach(s=>$(s).hidden=s!==b.dataset.tab);
+  ['home','cart','cust','admin'].forEach(s=>$(s).hidden=s!==b.dataset.tab);
   $('msg').textContent='';
 });
+$('find').oninput=e=>{for(const li of $('cats').children)li.hidden=!li.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase())};
+const T={
+en:['Suman Hardware and Co','Colours for Every Home','Paints and hardware in Garvebhavipalya, Bengaluru','Explore the store','Sign in with phone','Admin login'],
+kn:['ಸುಮನ್ ಹಾರ್ಡ್‌ವೇರ್ ಅಂಡ್ ಕೋ','ಪ್ರತಿಯೊಂದು ಮನೆಗೂ ಬಣ್ಣಗಳು','ಗಾರ್ವೆಭಾವಿಪಾಳ್ಯ, ಬೆಂಗಳೂರಿನಲ್ಲಿ ಪೇಂಟ್ ಮತ್ತು ಹಾರ್ಡ್‌ವೇರ್','ಅಂಗಡಿಯನ್ನು ವೀಕ್ಷಿಸಿ','ಫೋನ್ ಮೂಲಕ ಲಾಗಿನ್','ಅಡ್ಮಿನ್ ಲಾಗಿನ್'],
+hi:['सुमन हार्डवेयर एंड कंपनी','हर घर के लिए रंग','गार्वेभावीपाल्या, बेंगलुरु में पेंट और हार्डवेयर','दुकान देखें','फ़ोन से लॉग इन करें','एडमिन लॉग इन']};
+const setLang=l=>{
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[l][e.dataset.k]);
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang('en');
+[['go','home'],['phoneIn','cust'],['adm','admin']].forEach(([id,tab])=>$(id).onclick=()=>{
+  $('welcome').hidden=true;document.querySelector(`[data-tab=${tab}]`).click();
+});
+const cart={};
+const draw=()=>{
+  const list=Object.entries(cart);
+  $('count').textContent=list.reduce((t,[,q])=>t+q,0);
+  $('items').innerHTML=list.map(([n,q])=>`<div class="row"><span>${n}</span><button data-n="${n}" data-d="-1" aria-label="Less">−</button>${q}<button data-n="${n}" data-d="1" aria-label="More">+</button></div>`).join('')||'<p>Your cart is empty. Add items from the catalogue.</p>';
+  $('order').disabled=!list.length;
+};
+$('cats').onclick=e=>{const n=e.target.dataset.add;if(n){cart[n]=(cart[n]||0)+1;draw()}};
+$('items').onclick=e=>{const {n,d}=e.target.dataset;if(n){cart[n]+=+d;if(!cart[n])delete cart[n];draw()}};
+$('order').onclick=()=>location.href='https://wa.me/918296766327?text='+encodeURIComponent('Hello, I want to order:\n'+Object.entries(cart).map(([n,q])=>n+' x '+q).join('\n'));
+draw();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 <script type="module">
