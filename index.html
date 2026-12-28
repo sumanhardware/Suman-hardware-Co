@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suman Hardware and Co</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#102a54">
+<style>
+:root{color-scheme:light;--blue:#102a54;--gold:#d9a520;--bg:#fff;--line:#d8deea;--text:#162033}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--blue);color:#fff;padding:20px 16px;border-bottom:8px solid var(--gold)}
+h1{margin:0;font-size:1.6rem;line-height:1.2}
+header p{margin:6px 0 0;font-size:.9rem}
+nav{display:flex;border-bottom:1px solid var(--line)}
+nav button{flex:1;background:#fff;color:var(--blue);border:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
+nav button[aria-current]{border-bottom-color:var(--gold)}
+main{max-width:520px;margin:auto;padding:16px}
+button,input,.wa{font:inherit;width:100%;padding:12px;border-radius:6px;margin-top:10px}
+input{border:1px solid var(--line)}
+button{background:var(--blue);color:#fff;border:0;font-weight:600}
+button:disabled{opacity:.5}
+.wa{display:block;text-align:center;background:#137a43;color:#fff;text-decoration:none;font-weight:600}
+ul{list-style:none;padding:0}
+li a{display:block;padding:14px 12px;border-bottom:1px solid var(--line);border-left:10px solid var(--c);color:var(--text);text-decoration:none}
+#msg{color:#8a4b00;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>Suman Hardware and Co</h1>
+<p>No 15, Anjaneya Swamy Temple Road, Garvebhavipalya, Bengaluru 560068</p>
+</header>
+<nav>
+<button data-tab="home" aria-current="page">Shop</button>
+<button data-tab="cust">Customer login</button>
+<button data-tab="admin">Admin login</button>
+</nav>
+<main>
+<section id="home">
+<a class="wa" href="https://wa.me/918296766327?text=Hello%2C%20I%20want%20to%20order">Order on WhatsApp</a>
+<p>Tap a category to ask about it on WhatsApp.</p>
+<ul id="cats"></ul>
+</section>
+<section id="cust" hidden>
+<div id="cOut">
+<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number">
+<button id="send">Send OTP</button>
+<div id="otpBox" hidden>
+<input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" aria-label="OTP">
+<button id="verify">Log in</button>
+</div>
+<div id="captcha"></div>
+</div>
+<div id="cIn" hidden><p id="cWho"></p><button class="out">Log out</button></div>
+</section>
+<section id="admin" hidden>
+<div id="aOut">
+<input id="email" type="email" placeholder="Admin email" aria-label="Admin email">
+<input id="pass" type="password" placeholder="Password" aria-label="Password">
+<button id="alogin">Log in as admin</button>
+</div>
+<div id="aIn" hidden><p id="aWho"></p><button class="out">Log out</button></div>
+</section>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#d94f4f','#e98a2e','#d9a520','#7a9e2f','#2e8b74','#2b7bbb','#3d55a8','#7b4ea3','#a8497a','#5f6b7a'];
+['Interior Paints','Exterior Paints','Primers','Putty','Paint Brushes','Rollers','Plumbing Materials','Bathroom Fittings','Electrical Items','General Hardware'].forEach((n,i)=>{
+  $('cats').insertAdjacentHTML('beforeend',`<li><a style="--c:${colors[i]}" href="https://wa.me/918296766327?text=${encodeURIComponent('Hello, I want to ask about '+n)}">${n}</a></li>`);
+});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.removeAttribute('aria-current'));
+  b.setAttribute('aria-current','page');
+  ['home','cust','admin'].forEach(s=>$(s).hidden=s!==b.dataset.tab);
+  $('msg').textContent='';
+});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const auth=getAuth(initializeApp({
+  apiKey:"AIzaSyAdpx9A6A4k-Lht2cdULDRv4J1DoYa6-MQ",
+  authDomain:"suman-hardware-and-co.firebaseapp.com",
+  projectId:"suman-hardware-and-co",
+  storageBucket:"suman-hardware-and-co.firebasestorage.app",
+  messagingSenderId:"324220272382",
+  appId:"1:324220272382:web:3e4563bb4bb9c6b76f2faf"
+}));
+const $=id=>document.getElementById(id), say=t=>$('msg').textContent=t;
+let verifier,result;
+async function run(btn,fn){
+  btn.disabled=true;say('Please wait...');
+  try{await fn()}catch(e){say('Could not complete: '+(e.code||e.message))}
+  btn.disabled=false;
+}
+$('send').onclick=()=>run($('send'),async()=>{
+  const n=$('phone').value.trim();
+  if(!/^[6-9]\d{9}$/.test(n)) return say('Enter a valid 10-digit mobile number.');
+  verifier ||= new RecaptchaVerifier(auth,'captcha',{size:'invisible'});
+  result=await signInWithPhoneNumber(auth,'+91'+n,verifier);
+  $('otpBox').hidden=false;say('OTP sent.');
+});
+$('verify').onclick=()=>run($('verify'),async()=>{await result.confirm($('otp').value.trim());say('')});
+$('alogin').onclick=()=>run($('alogin'),async()=>{
+  await signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value);
+  $('pass').value='';say('');
+});
+document.querySelectorAll('.out').forEach(b=>b.onclick=()=>signOut(auth));
+onAuthStateChanged(auth,u=>{
+  const phone=u?.phoneNumber, email=u?.email;
+  $('cOut').hidden=!!phone;$('cIn').hidden=!phone;
+  $('aOut').hidden=!!email;$('aIn').hidden=!email;
+  $('cWho').textContent=phone?'Logged in as '+phone:'';
+  $('aWho').textContent=email?'Admin logged in as '+email+'. Products and orders come in the next stage.':'';
+});
+</script>
+</body>
+</html>
